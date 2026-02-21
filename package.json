@@ -1,0 +1,40 @@
+{
+  "name": "integration-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_ENV=development node src/main.js",
+    "start": "NODE_ENV=production node src/main.js",
+    "test": "node --test",
+    "lint": "eslint .",
+    "migrate": "node tools/scripts/migrate-mariadb.js",
+    "seed": "node tools/scripts/seed-mariadb.js",
+    "docker-build": "docker build -f Dockerfile -t integration-service:local .",
+    "docker-up": "docker compose -f docker-compose.yml up -d",
+    "docker-down": "docker compose -f docker-compose.yml down"
+  },
+  "description": "Integration Microservice (Fastify + MariaDB + Redis)",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fastify/swagger": "^9.4.2",
+    "@fastify/swagger-ui": "^5.2.2",
+    "centrifuge": "^5.2.2",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.2.1",
+    "ioredis": "^5.4.1",
+    "knex": "^3.1.0",
+    "mysql2": "^3.11.0",
+    "otplib": "^13.3.0",
+    "pino": "^9.0.0",
+    "tweetnacl": "^1.0.3",
+    "ws": "^8.17.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.8.0",
+    "eslint": "^9.8.0",
+    "plop": "^4.0.1"
+  }
+}
